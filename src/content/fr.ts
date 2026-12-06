@@ -6,7 +6,7 @@ const ABOUT_LONG =
 const PENDING = "[Contenu à fournir par l’école]";
 
 export const fr: Dictionary = {
-  nav: { home: "Accueil", about: "À propos", academics: "Académiques", admissions: "Admissions", staff: "Personnel", news: "Actualités", gallery: "Galerie", contact: "Contact", mis: "Connexion MIS", menu: "Menu" },
+  nav: { home: "Accueil", about: "À propos", academics: "Académiques", admissions: "Admissions", staff: "Personnel", news: "Actualités", gallery: "Galerie", contact: "Contact", menu: "Menu" },
   common: { learnMore: "En savoir plus", viewDetails: "Voir Détails", top: "Haut", close: "Fermer", previous: "Précédent", next: "Suivant", language: "Langue", name: "Nom", biography: "Biographie", picture: "Photo", pending: PENDING },
   home: {
     welcome: "Bienvenue à",

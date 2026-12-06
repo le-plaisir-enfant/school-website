@@ -4,7 +4,7 @@ const ABOUT_LONG =
 const PENDING = "[Content to be provided by the school]";
 
 export const en = {
-  nav: { home: "Home", about: "About", academics: "Academics", admissions: "Admissions", staff: "Staff", news: "News", gallery: "Gallery", contact: "Contact", mis: "MIS Login", menu: "Menu" },
+  nav: { home: "Home", about: "About", academics: "Academics", admissions: "Admissions", staff: "Staff", news: "News", gallery: "Gallery", contact: "Contact", menu: "Menu" },
   common: { learnMore: "Learn More", viewDetails: "View Details", top: "Top", close: "Close", previous: "Previous", next: "Next", language: "Language", name: "Name", biography: "Biography", picture: "Picture", pending: PENDING },
   home: {
     welcome: "Welcome to",

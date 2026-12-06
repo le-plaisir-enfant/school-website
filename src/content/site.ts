@@ -6,7 +6,6 @@ export const SITE = {
   email: "leplaisireab@gmail.com",
   address: "Gasabo-Rusororo, Kigali, Rwanda",
   map: "https://www.google.com/maps/search/?api=1&query=Gasabo+Rusororo+Kigali+Rwanda",
-  misUrl: process.env.NEXT_PUBLIC_MIS_URL ?? "http://localhost:3000/login",
 };
 
 /**

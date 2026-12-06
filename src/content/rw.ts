@@ -4,7 +4,7 @@
  * a reviewed translation.
  */
 export const rw = {
-  nav: { home: "Ahabanza", about: "Ibyacu", academics: "Amasomo", admissions: "Kwiyandikisha", staff: "Abakozi", news: "Amakuru", gallery: "Amafoto", contact: "Twandikire", mis: "Injira muri MIS" },
+  nav: { home: "Ahabanza", about: "Ibyacu", academics: "Amasomo", admissions: "Kwiyandikisha", staff: "Abakozi", news: "Amakuru", gallery: "Amafoto", contact: "Twandikire" },
   common: { learnMore: "Menya byinshi" },
   home: {
     stats: [

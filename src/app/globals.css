@@ -26,3 +26,27 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/*
+ * Fit the 1440px design on narrower laptop screens. The page is drawn at its
+ * designed size and scaled down, so at 100% browser zoom it looks the same
+ * as the design instead of oversized. Phones and tablets keep their own layout.
+ */
+@media (min-width: 1024px) {
+  html { zoom: 0.72; }
+}
+@media (min-width: 1100px) {
+  html { zoom: 0.78; }
+}
+@media (min-width: 1200px) {
+  html { zoom: 0.84; }
+}
+@media (min-width: 1300px) {
+  html { zoom: 0.9; }
+}
+@media (min-width: 1380px) {
+  html { zoom: 0.96; }
+}
+@media (min-width: 1440px) {
+  html { zoom: 1; }
+}

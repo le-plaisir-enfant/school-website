@@ -110,7 +110,7 @@ export function Header() {
         <Link href="/" aria-label={SITE.name}>
           <Logo />
         </Link>
-        <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-x-6 xl:flex 2xl:gap-x-10">
+        <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-x-8 lg:flex">
           {nav.map((n) => (
             <Link
               key={n.href}
@@ -122,18 +122,15 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-3 xl:ml-0">
+        <div className="ml-auto flex items-center gap-3 lg:ml-0">
           <LangSwitch />
-          <a href={SITE.misUrl} className="hidden h-[34px] items-center rounded-[5px] bg-navy px-4 text-lg font-bold text-white ring-1 ring-white/25 transition-colors hover:bg-brand sm:inline-flex">
-            {t.nav.mis}
-          </a>
-          <button className="rounded-md bg-white/15 p-2 text-white backdrop-blur xl:hidden" aria-label={t.nav.menu} aria-expanded={open} onClick={() => setOpen(true)}>
+          <button className="rounded-md bg-white/15 p-2 text-white backdrop-blur lg:hidden" aria-label={t.nav.menu} aria-expanded={open} onClick={() => setOpen(true)}>
             <Menu className="size-6" />
           </button>
         </div>
       </div>
       {open && (
-        <div className="fixed inset-0 z-40 bg-navy xl:hidden">
+        <div className="fixed inset-0 z-40 bg-navy lg:hidden">
           <div className="flex items-center justify-between px-5 pt-5">
             <Logo size={56} />
             <button className="rounded-md p-2 text-white hover:bg-white/10" aria-label={t.common.close} onClick={() => setOpen(false)}>
@@ -146,9 +143,6 @@ export function Header() {
                 {n.label}
               </Link>
             ))}
-            <a href={SITE.misUrl} className="mt-6 inline-flex h-11 items-center justify-center rounded-[5px] bg-white text-lg font-bold text-navy">
-              {t.nav.mis}
-            </a>
           </nav>
         </div>
       )}
