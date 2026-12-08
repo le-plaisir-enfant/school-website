@@ -1,5 +1,3 @@
-"use client";
-
 import { PersonCard } from "@/components/person-card";
 import { Banner, Photo } from "@/components/site";
 import { IMAGES } from "@/content/site";

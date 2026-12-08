@@ -1,11 +1,12 @@
-"use client";
-
 import { CheckCircle2, FileText } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { useT } from "@/lib/i18n";
 import { Modal, cx } from "./site";
 
 /** Stored values stay in English so the MIS sees the same wording in every language. */
+/** Empty in development (Vite proxies /api); set VITE_API_URL to the MIS backend address for production. */
+const API_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
+
 const LEVELS = ["Baby Care", "Nursery School", "Primary School"];
 const RELATIONS = ["Mother", "Father", "Sibling", "Aunt", "Uncle", "Grandparent"];
 
@@ -78,7 +79,7 @@ export function ApplicationForm({ onClose }: { onClose: () => void }) {
     setBusy(true);
     setError("");
     try {
-      const res = await fetch("/api/applications", {
+      const res = await fetch(`${API_URL}/api/applications`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -1,5 +1,3 @@
-"use client";
-
 import { type ReactNode, createContext, useContext, useEffect, useSyncExternalStore } from "react";
 import { type Dictionary, en } from "@/content/en";
 import { fr } from "@/content/fr";

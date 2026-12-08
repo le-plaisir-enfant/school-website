@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# École Le Plaisir d’enfant — public website
 
-## Getting Started
+React + Vite + Tailwind CSS, with React Router for the pages.
 
-First, run the development server:
+## Run
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+npm install
+npm run dev        # http://localhost:3001
+npm run build      # production files in dist/
+npm run preview    # serve the built files locally
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/pages/` — one file per page (Home, About, Academics, Admissions, Staff, News, Gallery, Contact).
+- `src/components/` — header, footer, banner, application form and other shared pieces.
+- `src/content/en.ts`, `fr.ts`, `rw.ts` — all the text, per language. Kinyarwanda falls back to English where no translation exists.
+- `src/content/site.ts` — contact details and photo paths. Put photos in `public/images/` and write their paths there.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Admission form and the MIS backend
 
-## Learn More
+The form posts to `/api/applications` on the MIS backend.
 
-To learn more about Next.js, take a look at the following resources:
+- Development: Vite forwards `/api` to `BACKEND_URL` (default `http://localhost:4000`).
+- Production: set `VITE_API_URL` to the backend's public address before building, and allow this website's address in the backend's CORS settings.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+See `.env.example`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Hosting
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This is a single-page app: the host must serve `index.html` for every path (`/about`, `/news`, …) so that links and page refreshes work.

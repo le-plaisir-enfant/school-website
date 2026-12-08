@@ -1,7 +1,5 @@
-"use client";
-
 import { Baby, BookOpen, Shapes } from "lucide-react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Fragment, useEffect, useState } from "react";
 import { NewsItem } from "@/components/news-item";
 import { Photo, SectionTitle, btn, cx } from "@/components/site";
@@ -39,10 +37,10 @@ function Hero() {
           ))}
         </p>
         <div className="mt-12 flex flex-wrap gap-5 sm:gap-10">
-          <Link href="/about" className="inline-flex h-14 w-[244px] items-center justify-center rounded-[30px] bg-gold text-2xl font-medium text-navy transition-colors hover:bg-white">
+          <Link to="/about" className="inline-flex h-14 w-[244px] items-center justify-center rounded-[30px] bg-gold text-2xl font-medium text-navy transition-colors hover:bg-white">
             {t.home.explore}
           </Link>
-          <Link href="/admissions" className="inline-flex h-14 w-[244px] items-center justify-center rounded-[30px] border border-white bg-white/20 text-2xl font-medium text-white transition-colors hover:bg-white/35">
+          <Link to="/admissions" className="inline-flex h-14 w-[244px] items-center justify-center rounded-[30px] border border-white bg-white/20 text-2xl font-medium text-white transition-colors hover:bg-white/35">
             {t.nav.admissions}
           </Link>
         </div>
@@ -79,7 +77,7 @@ export default function HomePage() {
                 <h2 className="mt-3 text-[28px] font-semibold leading-9 text-navy">{p.title}</h2>
                 <p className="mt-5 font-semibold">{p.ages}</p>
                 <p className="mt-3 font-semibold">{p.text}</p>
-                <Link href="/academics" className="mt-4 inline-flex h-6 items-center rounded-[10px] bg-navy px-3 text-xs font-semibold text-white hover:bg-brand">
+                <Link to="/academics" className="mt-4 inline-flex h-6 items-center rounded-[10px] bg-navy px-3 text-xs font-semibold text-white hover:bg-brand">
                   {t.common.viewDetails}
                 </Link>
               </article>
@@ -92,7 +90,7 @@ export default function HomePage() {
           <div className="flex flex-col items-start">
             <h2 className="text-[30px] font-bold leading-9 text-navy">{t.home.aboutTitle}</h2>
             <p className="mt-6 max-w-[586px] font-medium">{t.home.aboutText}</p>
-            <Link href="/about" className={cx(btn, "mt-6")}>
+            <Link to="/about" className={cx(btn, "mt-6")}>
               {t.common.learnMore}
             </Link>
           </div>
@@ -116,7 +114,7 @@ export default function HomePage() {
         <div className="space-y-12">
           {t.news.noticeItems.map((n, i) => (
             <NewsItem key={n.title} image={IMAGES.news[i]} title={n.title} date={n.date} text={n.short}>
-              <Link href="/news" className={btn}>
+              <Link to="/news" className={btn}>
                 {t.common.learnMore}
               </Link>
             </NewsItem>

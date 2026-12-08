@@ -1,5 +1,3 @@
-"use client";
-
 import { PersonCard } from "@/components/person-card";
 import { Banner } from "@/components/site";
 import { useT } from "@/lib/i18n";

@@ -1,5 +1,3 @@
-"use client";
-
 import { useState } from "react";
 import { NewsItem } from "@/components/news-item";
 import { Banner, cx } from "@/components/site";

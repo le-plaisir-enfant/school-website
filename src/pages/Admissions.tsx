@@ -1,7 +1,5 @@
-"use client";
-
 import { Check } from "lucide-react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import { ApplicationForm } from "@/components/application-form";
 import { Banner, Photo, cx } from "@/components/site";
@@ -69,7 +67,7 @@ export default function AdmissionsPage() {
 
         <section className="mt-16 flex flex-col items-center">
           <h2 className="w-full max-w-[367px] border-b border-navy/30 pb-3 text-center text-[23px] font-semibold leading-7">{a.help}</h2>
-          <Link href="/contact" className={cx(wideBtn, "mt-6")}>
+          <Link to="/contact" className={cx(wideBtn, "mt-6")}>
             {a.contact}
           </Link>
         </section>

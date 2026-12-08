@@ -1,5 +1,3 @@
-"use client";
-
 import { Mail, MapPin, Phone } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { Banner } from "@/components/site";

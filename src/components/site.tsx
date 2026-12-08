@@ -1,8 +1,6 @@
-"use client";
-
 import { ArrowUp, ChevronDown, Clock, Globe, Mail, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { IMAGES, SITE } from "@/content/site";
 import { LANGS, useT } from "@/lib/i18n";
@@ -17,7 +15,6 @@ export const btn =
 export function Photo({ src, alt, className, overlay }: { src?: string; alt: string; className?: string; overlay?: string }) {
   return (
     <div className={cx(!(className ?? "").split(" ").includes("absolute") && "relative", "overflow-hidden bg-gradient-to-br from-navy to-brand", className)} role={src ? undefined : "img"} aria-label={src ? undefined : alt}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       {src && <img src={src} alt={alt} className="absolute inset-0 size-full object-cover" />}
       {overlay && <div className="absolute inset-0" style={{ background: overlay }} />}
     </div>
@@ -26,7 +23,6 @@ export function Photo({ src, alt, className, overlay }: { src?: string; alt: str
 
 export function Logo({ size = 80 }: { size?: number }) {
   return IMAGES.logo ? (
-    // eslint-disable-next-line @next/next/no-img-element
     <img src={IMAGES.logo} alt={SITE.name} width={size} height={size} className="rounded-full object-cover" style={{ width: size, height: size }} />
   ) : (
     <span className="grid shrink-0 place-items-center rounded-full bg-white font-bold text-navy" style={{ width: size, height: size, fontSize: size * 0.32 }} aria-label={SITE.name}>
@@ -101,20 +97,20 @@ function LangSwitch() {
 export function Header() {
   const { t } = useT();
   const nav = useNav();
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const active = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   return (
     <header className="absolute inset-x-0 top-0 z-20">
       <div className="mx-auto flex max-w-[1440px] items-center gap-4 px-5 pt-5">
-        <Link href="/" aria-label={SITE.name}>
+        <Link to="/" aria-label={SITE.name}>
           <Logo />
         </Link>
         <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-x-8 lg:flex">
           {nav.map((n) => (
             <Link
               key={n.href}
-              href={n.href}
+              to={n.href}
               aria-current={active(n.href) ? "page" : undefined}
               className={cx("text-[21px] font-semibold transition-colors hover:text-gold", active(n.href) ? "text-gold" : "text-white")}
             >
@@ -139,7 +135,7 @@ export function Header() {
           </div>
           <nav aria-label="Main" className="mt-6 flex flex-col px-6">
             {nav.map((n) => (
-              <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className={cx("border-b border-white/15 py-4 text-xl font-semibold", active(n.href) ? "text-gold" : "text-white")}>
+              <Link key={n.href} to={n.href} onClick={() => setOpen(false)} className={cx("border-b border-white/15 py-4 text-xl font-semibold", active(n.href) ? "text-gold" : "text-white")}>
                 {n.label}
               </Link>
             ))}
@@ -175,7 +171,7 @@ export function SectionTitle({ children, line }: { children: ReactNode; line?: b
 export function Footer() {
   const { t } = useT();
   const nav = useNav();
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const links = nav.map((n) => (n.href === "/about" ? { ...n, label: t.footer.aboutUs } : n.href === "/news" ? { ...n, label: t.footer.newsLink } : n));
   const heading = "mb-4 text-xl font-semibold text-white/60";
   return (
@@ -201,7 +197,7 @@ export function Footer() {
               const on = n.href === "/" ? pathname === "/" : pathname.startsWith(n.href);
               return (
                 <li key={n.href}>
-                  <Link href={n.href} className={cx("hover:text-gold", on && "text-gold")}>
+                  <Link to={n.href} className={cx("hover:text-gold", on && "text-gold")}>
                     {n.label}
                   </Link>
                 </li>
@@ -212,7 +208,7 @@ export function Footer() {
         <div>
           <h2 className={heading}>{t.footer.stay}</h2>
           <p className="max-w-[265px] text-[15px] font-medium">{t.footer.stayText}</p>
-          <Link href="/news" className="mt-5 inline-flex h-[26px] items-center rounded-[20px] bg-white/20 px-6 text-[15px] font-medium hover:bg-white/30">
+          <Link to="/news" className="mt-5 inline-flex h-[26px] items-center rounded-[20px] bg-white/20 px-6 text-[15px] font-medium hover:bg-white/30">
             {t.footer.latest}
           </Link>
           <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-5 flex h-10 w-full max-w-[281px] items-center gap-4 bg-white/20 px-6 text-[15px] font-medium hover:bg-white/30">

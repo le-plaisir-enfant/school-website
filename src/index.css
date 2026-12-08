@@ -6,7 +6,7 @@
   --color-brand: #173c9d;
   --color-gold: #ffa629;
   --color-muted: #6d6d6d;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -16,6 +16,10 @@ html {
 body {
   background: #ffffff;
   color: #000000;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 18px;
+  -webkit-font-smoothing: antialiased;
 }
 
 @media (prefers-reduced-motion: reduce) {
