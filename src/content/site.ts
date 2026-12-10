@@ -1,3 +1,5 @@
+import { Download } from "lucide-react";
+
 /** Facts about the school that are the same in every language. */
 export const SITE = {
   name: "Le Plaisir d’enfant",
@@ -15,16 +17,18 @@ export const SITE = {
  */
 export const IMAGES = {
   logo: "",
-  hero: ["", "", ""],
+  hero: [ "/download (1).jpg",
+    "/download (3).jpg",
+    "/download (2).jpg",],
   banner: "",
-  about: "",
+  about: "/Our lesson 1.jpg",
   philosophy: "",
   history: "",
   academics: "",
   admissions: "",
   news: ["", "", "", ""],
   events: [
-    ["", "", "", ""],
+    ["/event 1.jpg", "/event 3.jpg", "/event 2.jpg", "/event 4.jpg"],
     ["", "", "", ""],
     ["", "", "", ""],
   ],

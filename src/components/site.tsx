@@ -5,6 +5,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { IMAGES, SITE } from "@/content/site";
 import { LANGS, useT } from "@/lib/i18n";
 
+
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 /** Navy button used across the site ("Learn More", "Contact Us"…). */
