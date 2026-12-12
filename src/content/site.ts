@@ -1,3 +1,5 @@
+import { Download } from "lucide-react";
+
 /** Facts about the school that are the same in every language. */
 export const SITE = {
   name: "Le Plaisir d’enfant",
@@ -15,17 +17,19 @@ export const SITE = {
  */
 export const IMAGES = {
   logo: "",
-  hero: ["", "", ""],
-  banner: "",
-  about: "",
-  philosophy: "",
-  history: "",
-  academics: "",
-  admissions: "",
-  news: ["", "", "", ""],
+  hero: [ "/download (1).jpg",
+    "/download (3).jpg",
+    "/download (2).jpg",],
+  banner: "/students 1.jpg",
+  about: "/Our lesson 1.jpg",
+  philosophy: "/our lesson 2.JPG.jpeg",
+  history: "/our lesson 4.JPG.jpeg",
+  academics: "/event 3.jpg",
+  admissions: "/event 3.jpg",
+  news: ["/event 1.jpg", "/sport&dance 1.jpg", "", "/students 1.jpg"],
   events: [
-    ["", "", "", ""],
-    ["", "", "", ""],
-    ["", "", "", ""],
+    ["/event 1.jpg", "/event 3.jpg", "/event 2.jpg", "/event 4.jpg"],
+    ["/Our lesson 1.jpg", "/our lesson 2.JPG.jpeg", "/our lesson 3.JPG.jpeg", "/our lesson 4.JPG.jpeg"],
+    ["/students 2.jpg", "/graduation 1.jpg", "/graduation 2.jpg", "/graduation 3.jpg"],
   ],
 };
