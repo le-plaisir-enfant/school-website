@@ -1,4 +1,3 @@
-import { Download } from "lucide-react";
 
 /** Facts about the school that are the same in every language. */
 export const SITE = {
@@ -8,7 +7,18 @@ export const SITE = {
   email: "leplaisireab@gmail.com",
   address: "Gasabo-Rusororo, Kigali, Rwanda",
   map: "https://www.google.com/maps/search/?api=1&query=Gasabo+Rusororo+Kigali+Rwanda",
+  /* Social media pages, shown as icons in the footer. The Super Admin sets the school's own
+     addresses in the MIS (Website/CMS → Social Media Links); an empty one shows no icon. */
+  facebook: "https://www.facebook.com/",
+  instagram: "https://www.instagram.com/",
+  x: "https://x.com/",
+  youtube: "https://www.youtube.com/",
+  tiktok: "",
 };
+
+/** The fee structure published by the school, as a PDF and as a picture of the same page. */
+export const FEES_PDF = "/fee-structure-2026-2027.pdf";
+export const FEES_IMAGE = "/fee-structure-2026-2027.png";
 
 /**
  * Photos. Put the files in /public/images and write the path here

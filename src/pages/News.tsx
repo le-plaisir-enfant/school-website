@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { NewsItem } from "@/components/news-item";
 import { Banner, cx } from "@/components/site";
-import { IMAGES } from "@/content/site";
 import { useT } from "@/lib/i18n";
 
 export default function NewsPage() {
-  const { t } = useT();
+  const { t, images: IMAGES } = useT();
   const n = t.news;
   const [tab, setTab] = useState<"notices" | "news">("notices");
   const tabs = [
@@ -34,7 +33,7 @@ export default function NewsPage() {
         <div role="tabpanel" className="mt-20 space-y-12">
           {tab === "notices"
             ? n.noticeItems.map((item, i) => (
-                <NewsItem key={item.title} image={IMAGES.news[i]} title={item.title} text={item.text}>
+                <NewsItem key={item.title} image={item.image ?? IMAGES.news[i]} title={item.title} text={item.text}>
                   <div className="w-[220px] space-y-2.5 bg-white px-7 py-2.5 font-medium text-navy shadow-[4px_4px_4px_#081537]">
                     <p>{item.date}</p>
                     <p>{n.place}</p>
@@ -42,7 +41,7 @@ export default function NewsPage() {
                   </div>
                 </NewsItem>
               ))
-            : n.newsItems.map((item, i) => <NewsItem key={item.title} image={IMAGES.news[i + 2]} title={item.title} text={item.text} />)}
+            : n.newsItems.map((item, i) => <NewsItem key={item.title} image={item.image ?? IMAGES.news[i + 2]} title={item.title} text={item.text} />)}
         </div>
       </div>
     </>

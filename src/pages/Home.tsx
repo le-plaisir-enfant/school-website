@@ -3,13 +3,12 @@ import { Link } from "react-router-dom";
 import { Fragment, useEffect, useState } from "react";
 import { NewsItem } from "@/components/news-item";
 import { Photo, SectionTitle, btn, cx } from "@/components/site";
-import { IMAGES, SITE } from "@/content/site";
 import { useT } from "@/lib/i18n";
 
 const ICONS = [Baby, Shapes, BookOpen];
 
 function Hero() {
-  const { t } = useT();
+  const { t, site: SITE, images: IMAGES } = useT();
   const [slide, setSlide] = useState(0);
   const count = IMAGES.hero.length;
   useEffect(() => {
@@ -62,15 +61,15 @@ function Hero() {
 }
 
 export default function HomePage() {
-  const { t } = useT();
+  const { t, images: IMAGES } = useT();
   return (
     <>
       <Hero />
 
       <section className="mx-auto max-w-[1440px] px-5 py-16">
-        <div className="mx-auto grid max-w-[820px] gap-8 sm:grid-cols-3">
+        <div className={cx("mx-auto grid gap-8 sm:grid-cols-3", t.home.programs.length > 3 ? "max-w-[1100px] lg:grid-cols-4" : "max-w-[820px]")}>
           {t.home.programs.map((p, i) => {
-            const Icon = ICONS[i];
+            const Icon = ICONS[i] ?? BookOpen;
             return (
               <article key={p.title} className="flex flex-col items-center rounded-[20px] bg-white px-4 pb-4 pt-6 text-center shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
                 <Icon className="size-12 text-navy" strokeWidth={1.5} />
@@ -113,7 +112,7 @@ export default function HomePage() {
         <SectionTitle line>{t.home.newsTitle}</SectionTitle>
         <div className="space-y-12">
           {t.news.noticeItems.map((n, i) => (
-            <NewsItem key={n.title} image={IMAGES.news[i]} title={n.title} date={n.date} text={n.short}>
+            <NewsItem key={n.title} image={n.image ?? IMAGES.news[i]} title={n.title} date={n.date} text={n.short}>
               <Link to="/news" className={btn}>
                 {t.common.learnMore}
               </Link>

@@ -1,16 +1,17 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Banner, Logo, Modal, Photo } from "@/components/site";
-import { IMAGES, SITE } from "@/content/site";
 import { useT } from "@/lib/i18n";
 
 export default function GalleryPage() {
-  const { t } = useT();
+  const { t, site: SITE, images: IMAGES } = useT();
   const g = t.gallery;
   const [open, setOpen] = useState<number | null>(null);
   const [photo, setPhoto] = useState<number | null>(null);
   const event = open === null ? null : g.items[open];
-  const photos = open === null ? [] : IMAGES.events[open];
+  // Photos come with the event when it was added in the MIS, otherwise from the built-in set.
+  const photosOf = (i: number) => g.items[i]?.photos ?? IMAGES.events[i] ?? [];
+  const photos = open === null ? [] : photosOf(open);
 
   // Arrow keys move between photos in the viewer.
   useEffect(() => {
@@ -39,7 +40,7 @@ export default function GalleryPage() {
                 </div>
               </header>
               <h3 className="px-2.5 py-5 font-bold">{item.title}</h3>
-              <Photo src={IMAGES.events[i][0]} alt={item.title} className="h-[165px]" />
+              <Photo src={photosOf(i)[0]} alt={item.title} className="h-[165px]" />
               <p className="line-clamp-2 px-2.5 pt-2 text-[13px] leading-4">{item.text}</p>
               <button onClick={() => setOpen(i)} className="mx-auto mt-5 h-[29px] w-[146px] bg-navy text-[13px] font-bold text-white transition-colors hover:bg-brand">
                 {g.open}

@@ -3,8 +3,48 @@ const ABOUT_LONG =
 
 const PENDING = "[Content to be provided by the school]";
 
+/** List items. The optional fields are filled when the item comes from the MIS (Website/CMS). */
+export interface NoticeItem {
+  title: string;
+  date: string;
+  time: string;
+  short: string;
+  text: string;
+  image?: string;
+}
+export interface NewsEntry {
+  title: string;
+  text: string;
+  image?: string;
+}
+export interface GalleryItem {
+  title: string;
+  date: string;
+  text: string;
+  photos?: string[];
+}
+export interface Person {
+  name: string;
+  role: string;
+  bio: string;
+  image?: string;
+}
+
+export interface ProgramPoint {
+  title: string;
+  text: string;
+}
+/** One program on the Academics page. `sections` is filled when the program comes from the MIS. */
+export interface ProgramTab {
+  tab: string;
+  heading: string;
+  intro: string;
+  items: ProgramPoint[];
+  sections?: { heading: string; items: ProgramPoint[] }[];
+}
+
 export const en = {
-  nav: { home: "Home", about: "About", academics: "Academics", admissions: "Admissions", staff: "Staff", news: "News", gallery: "Gallery", contact: "Contact", menu: "Menu" },
+  nav: { home: "Home", about: "About", academics: "Academics", admissions: "Admissions", staff: "Staff", news: "News", gallery: "Gallery", contact: "Contact", menu: "Menu", admission: "Admission", fees: "Fee Structure" },
   common: { learnMore: "Learn More", viewDetails: "View Details", top: "Top", close: "Close", previous: "Previous", next: "Next", language: "Language", name: "Name", biography: "Biography", picture: "Picture", pending: PENDING },
   home: {
     welcome: "Welcome to",
@@ -35,6 +75,7 @@ export const en = {
     latest: "Latest News",
     whatsapp: "Chat on WhatsApp",
     touch: "Get In Touch",
+    follow: "Follow Us",
     city: "Kigali, Rwanda",
     map: "Get a Map",
     hours: "Mon-Sat, 6:00AM-5:00PM",
@@ -90,7 +131,7 @@ export const en = {
           "Our Primary Programs build a strong academic foundation whereby we have core subjects taught to the national curriculum standard with other subjects learned beyond the core classroom subjects.",
         items: [],
       },
-    ],
+    ] as ProgramTab[],
     core: "Core Subjects",
     coreList: ["Mathematics", "Science Elementary Technology (SET)", "Social Studies", "English", "Kinyarwanda"],
     nonCore: "Non-Core Subjects",
@@ -117,46 +158,82 @@ export const en = {
       { label: "Enrollment Day", date: "21st October 2026" },
     ],
     start: "Start Your Application",
+    tabs: { apply: "Admission", fees: "Fee Structure" },
+    fees: {
+      title: "Fee Structure 2026-2027",
+      text: "School fees are paid per term. Registration and uniforms are paid once; insurance, ICT, books and supplies once a year.",
+      download: "Download PDF",
+      open: "Open Full Page",
+      alt: "Payment structure 2026-2027 of École Le Plaisir d’enfant",
+    },
     help: "Need Help?",
     contact: "Contact Us",
   },
   apply: {
-    title: "Start Your Application",
-    hint: "Fill in every information needed",
-    personal: "Personal Information",
-    childName: "Child’s Full Name",
+    title: "Registration Form",
+    hint: "Academic year 2026-2027 · Fields marked * are required",
+    step: "Step",
+    choose: "Choose…",
+    none: "Leave empty if none",
+    s1: "Student Information",
+    childName: "Student’s Name",
     childNameHint: "First name followed by family name",
-    dob: "Date of Birth",
     gender: "Gender",
     female: "Female",
     male: "Male",
-    nationality: "Nationality (optional)",
-    school: "Current School (if applicable)",
-    level: "Level Applying For",
-    parent: "Parent’s/Guardian’s Information",
-    parentHint: "Parent or guardian’s details",
-    parentName: "Parent’s/Guardian’s Full Name",
-    relationship: "Relationship to the Child",
-    relations: ["Mother", "Father", "Sibling", "Aunt", "Uncle", "Grandparent"],
-    phone: "Phone Number",
-    email: "Email Address",
-    address: "Residential Address",
-    documents: "Documents",
-    documentsText: "Bring these documents to the school on the in-hand document submission day. Online upload is not available yet.",
-    review: "Review Application",
-    childInfo: "Child’s Information",
-    parentInfo: "Parent/Guardian’s Information",
+    dob: "Date of Birth",
+    nationality: "Nationality",
+    level: "Level / Class",
+    babyCare: "Baby Care (Crèche)",
+    nursery: "Nursery",
+    disability: "Disability",
+    s2: "Parent & Guardian Information",
+    fatherName: "Father’s Name",
+    fatherId: "Father’s ID No.",
+    fatherPhone: "Father’s Phone",
+    fatherEmail: "Father’s Email",
+    motherName: "Mother’s Name",
+    motherId: "Mother’s ID No.",
+    motherPhone: "Mother’s Phone",
+    motherEmail: "Mother’s Email",
+    guardianName: "Guardian’s Name",
+    guardianHint: "Only if the child lives with someone other than the parents",
+    parentRequired: "Give the name and the phone number of at least one parent",
+    emailInvalid: "Check the email address, or leave it empty",
+    s3: "Place of Residence",
+    province: "Province",
+    provinces: ["Kigali City", "Northern", "Southern", "Eastern", "Western"],
+    district: "District",
+    sector: "Sector",
+    cell: "Cell",
+    village: "Village",
+    s4: "Previous School",
+    schoolName: "School Name",
+    sdms: "SDMS Code",
+    s5: "Health & Personality",
+    personality: "Child’s personality",
+    personalities: ["Shy", "Dynamic", "Sociable", "Slow", "Adapts quickly"],
+    illness: "Chronic illness",
+    diet: "Medical or religious diet",
+    insurance: "Health insurance",
+    s6: "Declaration",
+    representative: "Legal Representative",
+    father: "Father",
+    mother: "Mother",
+    guardian: "Guardian",
+    repName: "Full Name of the Legal Representative",
     confirm: "I confirm that the information given above is accurate",
     prev: "Prev",
     next: "Next",
     submit: "Submit",
     sending: "Sending…",
     required: "Fill in the fields marked with *",
+    fullName: "Write the student’s two names: first name and family name",
     confirmFirst: "Tick the confirmation box to submit",
-    failed: "We could not send your application. Check your connection and try again, or contact the school.",
-    doneTitle: "Application Submitted Successfully",
-    doneText: "Your child’s application has been received and will be reviewed by our admission team.",
-    thanks: "Thank you for applying to École Le Plaisir d’enfant!",
+    failed: "We could not send your form. Check your connection and try again, or contact the school.",
+    doneTitle: "Registration Form Sent",
+    doneText: "Your child’s registration form has been received and will be reviewed by our admission team. The school will contact you.",
+    thanks: "Thank you for choosing École Le Plaisir d’enfant!",
     exit: "Exit",
   },
   staff: {
@@ -187,11 +264,11 @@ export const en = {
         short: "On this day parents are asked to prepare their kids for a general sport day where every kid is supposed to wear the school’s sport clothes.",
         text: "On this day parents are asked to prepare their kids for a general sport day where every kid is supposed to wear the school’s sport clothes. All students are encouraged to participate, to learn teamwork and competition and also to have fun!",
       },
-    ],
+    ] as NoticeItem[],
     newsItems: [
       { title: "Winners Of Inter-School Debates", text: PENDING },
       { title: "Dining Hall Upgraded", text: PENDING },
-    ],
+    ] as NewsEntry[],
   },
   gallery: {
     title: "Events & Gallery",
@@ -216,7 +293,7 @@ export const en = {
         date: "July 26th 2025",
         text: "Students enjoyed a wonderful day out at Summer Palace, filled with laughter, relaxation, games, and quality time together. The trip provided a great opportunity for everyone to take a break from usual school routines. From exciting activities to shared moments and plenty of fun, the day was a memorable experience for everyone who took part.",
       },
-    ],
+    ] as GalleryItem[],
   },
   contact: {
     title: "Contact Us",

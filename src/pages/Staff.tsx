@@ -3,7 +3,7 @@ import { Banner } from "@/components/site";
 import { useT } from "@/lib/i18n";
 
 export default function StaffPage() {
-  const { t } = useT();
+  const { t, people } = useT();
   const s = t.staff;
   return (
     <>
@@ -14,9 +14,7 @@ export default function StaffPage() {
           <p className="mt-9 font-medium">{s.intro}</p>
         </div>
         <div className="mt-20 space-y-16">
-          {s.roles.map((role) => (
-            <PersonCard key={role} role={role} />
-          ))}
+          {people.length ? people.map((p) => <PersonCard key={p.name + p.role} role={p.role} person={p} />) : s.roles.map((role) => <PersonCard key={role} role={role} />)}
         </div>
       </div>
     </>

@@ -2,8 +2,7 @@ import { ArrowUp, ChevronDown, Clock, Globe, Mail, MapPin, Menu, MessageCircle, 
 import { Link } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { IMAGES, SITE } from "@/content/site";
-import { LANGS, useT } from "@/lib/i18n";
+import { LANGS, SOCIAL_KEYS, useT } from "@/lib/i18n";
 
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
@@ -23,6 +22,7 @@ export function Photo({ src, alt, className, overlay }: { src?: string; alt: str
 }
 
 export function Logo({ size = 80 }: { size?: number }) {
+  const { site: SITE, images: IMAGES } = useT();
   return IMAGES.logo ? (
     <img src={IMAGES.logo} alt={SITE.name} width={size} height={size} className="rounded-full object-cover" style={{ width: size, height: size }} />
   ) : (
@@ -32,13 +32,27 @@ export function Logo({ size = 80 }: { size?: number }) {
   );
 }
 
-function useNav() {
+interface NavItem {
+  href: string;
+  label: string;
+  /** Pages under this one, shown as a small menu. */
+  children?: { href: string; label: string }[];
+}
+
+function useNav(): NavItem[] {
   const { t } = useT();
   return [
     { href: "/", label: t.nav.home },
     { href: "/about", label: t.nav.about },
     { href: "/academics", label: t.nav.academics },
-    { href: "/admissions", label: t.nav.admissions },
+    {
+      href: "/admissions",
+      label: t.nav.admissions,
+      children: [
+        { href: "/admissions", label: t.nav.admission },
+        { href: "/admissions/fees", label: t.nav.fees },
+      ],
+    },
     { href: "/staff", label: t.nav.staff },
     { href: "/news", label: t.nav.news },
     { href: "/gallery", label: t.nav.gallery },
@@ -96,7 +110,7 @@ function LangSwitch() {
 
 /** Sits on top of the hero / page banner, as in the design. */
 export function Header() {
-  const { t } = useT();
+  const { t, site: SITE } = useT();
   const nav = useNav();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
@@ -108,16 +122,41 @@ export function Header() {
           <Logo />
         </Link>
         <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-x-8 lg:flex">
-          {nav.map((n) => (
-            <Link
-              key={n.href}
-              to={n.href}
-              aria-current={active(n.href) ? "page" : undefined}
-              className={cx("text-[21px] font-semibold transition-colors hover:text-gold", active(n.href) ? "text-gold" : "text-white")}
-            >
-              {n.label}
-            </Link>
-          ))}
+          {nav.map((n) =>
+            n.children ? (
+              <div key={n.href} className="group relative">
+                <Link
+                  to={n.href}
+                  aria-haspopup="menu"
+                  aria-current={active(n.href) ? "page" : undefined}
+                  className={cx("flex items-center gap-1 text-[21px] font-semibold transition-colors hover:text-gold", active(n.href) ? "text-gold" : "text-white")}
+                >
+                  {n.label} <ChevronDown className="size-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+                </Link>
+                {/* The padding keeps the menu open while the pointer travels from the link to it. */}
+                <div className="invisible absolute left-1/2 top-full z-30 -translate-x-1/2 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <ul role="menu" className="w-52 overflow-hidden rounded-[10px] bg-white py-1 shadow-lg">
+                    {n.children.map((c) => (
+                      <li key={c.href} role="none">
+                        <Link role="menuitem" to={c.href} className={cx("block px-4 py-2.5 text-[15px] font-semibold hover:bg-navy/10", pathname === c.href ? "text-brand" : "text-navy")}>
+                          {c.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ) : (
+              <Link
+                key={n.href}
+                to={n.href}
+                aria-current={active(n.href) ? "page" : undefined}
+                className={cx("text-[21px] font-semibold transition-colors hover:text-gold", active(n.href) ? "text-gold" : "text-white")}
+              >
+                {n.label}
+              </Link>
+            ),
+          )}
         </nav>
         <div className="ml-auto flex items-center gap-3 lg:ml-0">
           <LangSwitch />
@@ -136,9 +175,20 @@ export function Header() {
           </div>
           <nav aria-label="Main" className="mt-6 flex flex-col px-6">
             {nav.map((n) => (
-              <Link key={n.href} to={n.href} onClick={() => setOpen(false)} className={cx("border-b border-white/15 py-4 text-xl font-semibold", active(n.href) ? "text-gold" : "text-white")}>
-                {n.label}
-              </Link>
+              <div key={n.href} className="border-b border-white/15">
+                <Link to={n.href} onClick={() => setOpen(false)} className={cx("block py-4 text-xl font-semibold", active(n.href) ? "text-gold" : "text-white")}>
+                  {n.label}
+                </Link>
+                {n.children && (
+                  <div className="-mt-1 flex flex-col pb-3 pl-4">
+                    {n.children.map((c) => (
+                      <Link key={c.href} to={c.href} onClick={() => setOpen(false)} className={cx("py-2 text-[17px] font-medium", pathname === c.href ? "text-gold" : "text-white/80")}>
+                        {c.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
           </nav>
         </div>
@@ -149,6 +199,7 @@ export function Header() {
 
 /** Photo strip with the page title, at the top of every inner page. */
 export function Banner({ title, subtitle, image }: { title: string; subtitle?: string; image?: string }) {
+  const { images: IMAGES } = useT();
   return (
     <section className="relative h-[261px]">
       <Photo src={image ?? IMAGES.banner} alt="" className="absolute inset-0" overlay="linear-gradient(90deg, #081537 36%, rgba(8,21,55,0.5) 50%, rgba(102,102,102,0) 100%)" />
@@ -169,8 +220,20 @@ export function SectionTitle({ children, line }: { children: ReactNode; line?: b
   );
 }
 
+/** Brand marks of the social networks (not in the icon set), drawn to fit a 24 × 24 box. */
+const SOCIAL: Record<(typeof SOCIAL_KEYS)[number], { name: string; path: string }> = {
+  facebook: { name: "Facebook", path: "M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.2v3h2.5V21h2.8Z" },
+  instagram: {
+    name: "Instagram",
+    path: "M12 7.4a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2Zm0 7.6a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm5.9-7.8a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21 8.3c-.1-1.4-.4-2.7-1.4-3.7s-2.300-1.400-3.700-1.400C14.400 3.100 9.600 3.100 8.100 3.200c-1.400.1-2.700.4-3.700 1.400S3 6.900 3 8.300c-.1 1.500-.1 6 0 7.400.1 1.400.4 2.700 1.400 3.700s2.300 1.300 3.700 1.400c1.500.1 6.300.1 7.800 0 1.400-.1 2.700-.4 3.700-1.400s1.300-2.300 1.400-3.700c.1-1.500.1-5.900 0-7.400Zm-1.900 9a3 3 0 0 1-1.700 1.700c-1.200.5-4 .4-5.400.4s-4.200.1-5.400-.4a3 3 0 0 1-1.700-1.700c-.5-1.200-.4-4-.4-5.300s-.1-4.200.4-5.400a3 3 0 0 1 1.700-1.700c1.200-.5 4-.4 5.400-.4s4.200-.1 5.400.4a3 3 0 0 1 1.700 1.700c.5 1.200.4 4 .4 5.400s.1 4.100-.4 5.300Z",
+  },
+  x: { name: "X", path: "M17.200 4h2.800l-6.100 7 7.200 9.500h-5.600l-4.400-5.800-5 5.800H3.300l6.500-7.500L2.900 4h5.800l4 5.300L17.200 4Zm-1 14.800h1.500L7.900 5.600H6.200l10 13.200Z" },
+  youtube: { name: "YouTube", path: "M21.600 7.200a2.500 2.500 0 0 0-1.800-1.800C18.300 5 12 5 12 5s-6.300 0-7.800.4a2.500 2.500 0 0 0-1.800 1.800C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.700 19 12 19 12 19s6.300 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800ZM10 15V9l5.200 3-5.200 3Z" },
+  tiktok: { name: "TikTok", path: "M16.600 3c.3 2.100 1.500 3.400 3.400 3.500v2.800a6.300 6.300 0 0 1-3.400-1v6.300c0 3.200-2.200 5.400-5.300 5.400a5.200 5.200 0 0 1-5.300-5.300c0-3.200 2.600-5.600 6-5.200v2.900c-1.600-.3-3 .6-3 2.300 0 1.400 1 2.400 2.300 2.400 1.500 0 2.400-1 2.400-2.700V3h2.900Z" },
+};
+
 export function Footer() {
-  const { t } = useT();
+  const { t, site: SITE } = useT();
   const nav = useNav();
   const { pathname } = useLocation();
   const links = nav.map((n) => (n.href === "/about" ? { ...n, label: t.footer.aboutUs } : n.href === "/news" ? { ...n, label: t.footer.newsLink } : n));
@@ -218,6 +281,29 @@ export function Footer() {
             </span>
             {t.footer.whatsapp}
           </a>
+          {SOCIAL_KEYS.some((k) => SITE[k]) && (
+            <div className="mt-6">
+              <h3 className="mb-3 text-[15px] font-semibold text-white/60">{t.footer.follow}</h3>
+              <ul className="flex flex-wrap gap-2.5">
+                {SOCIAL_KEYS.filter((k) => SITE[k]).map((k) => (
+                  <li key={k}>
+                    <a
+                      href={SITE[k]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={SOCIAL[k].name}
+                      title={SOCIAL[k].name}
+                      className="grid size-10 place-items-center rounded-full bg-white/15 text-white transition-colors hover:bg-gold hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                    >
+                      <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden>
+                        <path d={SOCIAL[k].path} />
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
         <div>
           <h2 className={heading}>{t.footer.touch}</h2>

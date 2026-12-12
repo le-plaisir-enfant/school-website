@@ -1,12 +1,11 @@
 import { PersonCard } from "@/components/person-card";
 import { Banner, Photo } from "@/components/site";
-import { IMAGES } from "@/content/site";
 import { useT } from "@/lib/i18n";
 
 const paragraphs = (text: string) => text.split("\n\n").map((p) => <p key={p.slice(0, 24)} className="mb-4 last:mb-0">{p}</p>);
 
 export default function AboutPage() {
-  const { t } = useT();
+  const { t, images: IMAGES, people } = useT();
   const a = t.about;
   const cards = [
     [a.vision, a.visionText],
@@ -46,9 +45,9 @@ export default function AboutPage() {
         <section className="mt-20">
           <h2 className="mb-8 text-[30px] font-semibold leading-9 text-navy">{a.leadership}</h2>
           <div className="space-y-16">
-            {a.roles.map((role) => (
-              <PersonCard key={role} role={role} bioLabel={a.shortBio} />
-            ))}
+            {people.length
+              ? people.map((p) => <PersonCard key={p.name + p.role} role={p.role} person={p} />)
+              : a.roles.map((role) => <PersonCard key={role} role={role} bioLabel={a.shortBio} />)}
           </div>
         </section>
       </div>

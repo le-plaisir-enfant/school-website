@@ -1,14 +1,13 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { Banner } from "@/components/site";
-import { SITE } from "@/content/site";
 import { useT } from "@/lib/i18n";
 
 const MAX = 5000;
 const field = "w-full rounded-[20px] bg-white px-8 text-sm font-medium shadow-[4px_0_4px_rgba(0,0,0,0.25),inset_4px_0_4px_rgba(0,0,0,0.25)] placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/40";
 
 export default function ContactPage() {
-  const { t } = useT();
+  const { t, site: SITE } = useT();
   const c = t.contact;
   const [name, setName] = useState("");
   const [subject, setSubject] = useState("");
